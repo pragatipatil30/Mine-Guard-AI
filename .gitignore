@@ -1,0 +1,28 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# Dataset
+dataset/
+
+# Generated analysis files
+backend/*.npy
+backend/*.png
+backend/*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Research dataset and archive
+Stadler_et_al_publication_data/
+Stadler_et_al_publication_data.7z

@@ -1,0 +1,70 @@
+MineGuard AI — candidate-region RMS comparison
+
+Method: each original profile is decoded with gpr_reader.py. Raw per-trace RMS is calculated from the original amplitude matrix. Background removal subtracts the mean across traces independently at each time sample; RMS is then calculated from the unnormalized result.
+Central region: 0.92–1.08 m. Surrounding region: all measured trace centres outside that interval.
+RMS units are the file's amplitude units (not physical units identified here). No profiles are resized and no detection label is assigned.
+
+Profile: 0 cm antenna height
+  Files: NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.DAT and NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.PAR
+  Matrix: 51 traces x 7791 stored samples
+  Distance: 0.000000 to 2.000000 m at 0.040000 m trace spacing (PAR range ends at 2.000000 m)
+  Two-way time: 0.000000 to 30.008335 ns
+  Original amplitude min/max: -2.11916089 / 4.13445902
+  Raw RMS:
+    Central mean (0.92–1.08 m): 0.723906246
+    Surrounding mean: 0.69738775
+    Central/surrounding mean ratio: 1.03803
+    Highest central trace: 0.729070927 at 1.000000 m
+    Highest surrounding trace: 0.708617627 at 0.920000 m
+  Background-removed RMS:
+    Central mean (0.92–1.08 m): 0.171085032
+    Surrounding mean: 0.0381122796
+    Central/surrounding mean ratio: 4.48897
+    Highest central trace: 0.190226119 at 1.000000 m
+    Highest surrounding trace: 0.104963458 at 0.920000 m
+
+Profile: 7 cm antenna height
+  Files: NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.DAT and NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.PAR
+  Matrix: 51 traces x 7791 stored samples
+  Distance: 0.000000 to 2.000000 m at 0.040000 m trace spacing (PAR range ends at 2.000000 m)
+  Two-way time: 0.000000 to 30.008335 ns
+  Original amplitude min/max: -1.5136584 / 2.86264801
+  Raw RMS:
+    Central mean (0.92–1.08 m): 0.508578766
+    Surrounding mean: 0.502638904
+    Central/surrounding mean ratio: 1.01182
+    Highest central trace: 0.509551271 at 1.000000 m
+    Highest surrounding trace: 0.505474049 at 0.920000 m
+  Background-removed RMS:
+    Central mean (0.92–1.08 m): 0.0735618091
+    Surrounding mean: 0.0172505502
+    Central/surrounding mean ratio: 4.26432
+    Highest central trace: 0.0797800703 at 1.000000 m
+    Highest surrounding trace: 0.0507654206 at 0.920000 m
+
+Profile: 16 cm antenna height
+  Files: NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.DAT and NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.PAR
+  Matrix: 51 traces x 7791 stored samples
+  Distance: 0.000000 to 2.000000 m at 0.040000 m trace spacing (PAR range ends at 2.000000 m)
+  Two-way time: 0.000000 to 30.008335 ns
+  Original amplitude min/max: -3.04893947 / 4.57926321
+  Raw RMS:
+    Central mean (0.92–1.08 m): 0.733356641
+    Surrounding mean: 0.73232585
+    Central/surrounding mean ratio: 1.00141
+    Highest central trace: 0.733566148 at 1.000000 m
+    Highest surrounding trace: 0.733000109 at 0.920000 m
+  Background-removed RMS:
+    Central mean (0.92–1.08 m): 0.036515678
+    Surrounding mean: 0.00879836646
+    Central/surrounding mean ratio: 4.15028
+    Highest central trace: 0.040593111 at 1.000000 m
+    Highest surrounding trace: 0.029380487 at 0.920000 m
+
+Cross-height summary:
+  The central-region contrast is evaluated on original raw RMS as well as background-removed RMS.
+  Raw central/surrounding ratios by height: 0 cm=1.038, 7 cm=1.012, 16 cm=1.001
+  Background-removed ratios by height: 0 cm=4.489, 7 cm=4.264, 16 cm=4.15
+  In the original amplitude panels, a localized central-time feature is visible around 1 m, but raw full-window RMS separates the center from the surroundings only weakly (ratios close to 1). A whole-trace RMS averages that feature together with the rest of the 30 ns record. The feature is therefore present before background removal, while background removal makes its spatial contrast more prominent.
+  RMS does not identify the cause or depth of the energy.
+  This is a candidate-anomaly comparison only. It does not confirm a buried object or establish an exact ground-truth coordinate.
