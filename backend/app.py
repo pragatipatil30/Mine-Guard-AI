@@ -10,6 +10,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 from gpr_reader import read_reflexw_profile
+from anomaly_analysis import extract_trace_features, score_profile_features, score_pca_novelty, _spearman_rank_correlation
 
 app = Flask(__name__)
 # Keep cross-origin requests available to the separate Vite development server.
@@ -207,6 +208,115 @@ def analyze():
     })
 
 
+
+@app.get("/api/anomaly")
+def anomaly():
+    """Return experimental per-trace rankings for one supported profile."""
+    profile_id = request.args.get("profile", type=str)
+    if profile_id is None or not profile_id.strip():
+        return _error("Query parameter 'profile' is required (0, 7, or 16).", 400)
+    profile_id = profile_id.strip()
+    profile = PROFILES.get(profile_id)
+    if profile is None:
+        return _error("Unknown profile. Choose 0, 7, or 16.", 400)
+    component_text = request.args.get("components")
+    try:
+        components = int(component_text) if component_text is not None else 2
+    except ValueError:
+        return _error("Query parameter components must be an integer.", 400)
+    if components < 1:
+        return _error("Query parameter components must be at least 1.", 400)
+    base = profile["file_identifier"]
+    try:
+        decoded, metadata = read_reflexw_profile(
+            PROFILE_DIR / f"{base}.DAT", PROFILE_DIR / f"{base}.PAR"
+        )
+    except FileNotFoundError:
+        return _error(f"Dataset files for profile {profile_id} were not found.", 404)
+    except (OSError, ValueError):
+        return _error(f"Could not decode profile {profile_id}: data invalid or unsupported.", 422)
+
+    matrix = np.asarray(decoded, dtype=np.float64)
+    expected = tuple(metadata["matrix_shape"])
+    if matrix.ndim != 2 or matrix.shape != expected or not np.isfinite(matrix).all():
+        return _error("Decoded matrix is invalid or dimensions do not match metadata.", 422)
+    trace_count, sample_count = matrix.shape
+    spacing, dt = float(metadata["trace_spacing"]), float(metadata["time_interval"])
+    start, time_start = metadata["profile_start"], float(metadata["time_begin"])
+    if start is None or spacing <= 0 or dt <= 0:
+        return _error("Profile metadata does not define valid distance and time axes.", 422)
+    distances = float(start) + np.arange(trace_count, dtype=np.float64) * spacing
+    times = time_start + np.arange(sample_count, dtype=np.float64) * dt
+    try:
+        extracted = extract_trace_features(matrix, distances, times)
+        if components > extracted["_feature_matrix"].shape[1]:
+            return _error("components cannot exceed the extracted feature count.", 400)
+        scored = score_profile_features(extracted)
+        pca_scored = score_pca_novelty(extracted, components=components)
+    except (ValueError, FloatingPointError) as exc:
+        return _error(f"Could not analyze profile {profile_id}: {exc}", 422)
+
+    features = extracted["features"]
+    isolation = scored["isolation_forest"]
+    pca_scores = np.asarray(pca_scored["scores"], dtype=np.float64)
+    baseline_scores = np.asarray(scored["baseline_scores"], dtype=np.float64)
+    pca_top = set(np.argsort(-pca_scores, kind="stable")[:5].tolist())
+    baseline_top = set(np.argsort(-baseline_scores, kind="stable")[:5].tolist())
+    baseline_pca_correlation = _spearman_rank_correlation(baseline_scores, pca_scores)
+    traces = []
+    for i, number in enumerate(extracted["trace_numbers"]):
+        traces.append({
+            "trace_number": number,
+            "distance_m": float(distances[i]),
+            "features": {name: float(values[i]) for name, values in features.items()},
+            "baseline_anomaly_score": float(scored["baseline_scores"][i]),
+            "pca_reconstruction_error": float(pca_scores[i]),
+            "isolation_forest_score": float(isolation["scores"][i]) if isolation["scores"] is not None else None,
+            "top_contributing_features": scored["feature_contributions"][i],
+        })
+    return jsonify({
+        "profile": {
+            "id": profile["id"], "name": profile["name"],
+            "antenna_height_cm": profile["antenna_height_cm"],
+            "file_identifier": base,
+            "data_source": "simulated profile (NEW_PROFILES filename group)",
+        },
+        "dimensions": {"traces": trace_count, "time_samples": sample_count},
+        "axes": {
+            "distance_unit": str(metadata["distance_unit"] or "m"),
+            "time_unit": "ns",
+            "distance_range": [float(distances[0]), float(distances[-1])],
+            "time_range_ns": [float(times[0]), float(times[-1])],
+        },
+        "traces": traces,
+        "features": features,
+        "baseline_anomaly": {
+            "scores": scored["baseline_scores"],
+            "ranked_trace_numbers": scored["baseline_ranked_trace_numbers"],
+            "formula": scored["baseline_formula"],
+            "scope": "relative to other traces in this selected profile only",
+        },
+        "isolation_forest": isolation,
+        "pca_anomaly": {
+            **pca_scored,
+            "baseline_comparison": {
+                "top_five_overlap_count": len(pca_top & baseline_top),
+                "spearman_rank_correlation": baseline_pca_correlation,
+            },
+        },
+        "feature_definitions": extracted["feature_definition"],
+        "limitations": [
+            "Neighboring traces are spatially correlated and are not independent samples.",
+            "The dataset is small and has no per-trace ground-truth labels or target-free measured baseline.",
+            "An unusual signal score does not identify a buried object or its cause.",
+        ],
+        "disclaimer": (
+            "Research-only experimental signal-anomaly ranking. It is not a confirmed "
+            "buried-object detection, mine classification, probability, or operational demining capability."
+        ),
+    })
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
+
+
 
