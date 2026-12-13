@@ -70,7 +70,9 @@ The anomaly region is a selected interval for comparison. Its highlighting does 
 
 ## Dataset and attribution
 
-The project uses data from the Stadler et al. research dataset, which contains measured and simulated GPR data. **The dataset is not included in this GitHub repository. Obtain it separately from the [Zenodo record](https://doi.org/10.5281/zenodo.8276600)** and follow its license and citation terms.
+The project uses the Stadler et al. research dataset, which contains measured and simulated GPR data. The full downloaded archive and the rest of the extracted dataset are not part of this deployment. The hosted three-profile dashboard requires only the six canister profile files listed below, kept at the dataset's original paths.
+
+The Zenodo record lists the data under the [Creative Commons Attribution 4.0 International (CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/). When redistributing the six-file subset, retain this attribution and cite the dataset and associated publication:
 
 Dataset record:
 
@@ -80,14 +82,18 @@ Associated publication:
 
 > Stadler, S., Schennen, S., Hiller, T. & Igel, J. (2023). Realistic simulation of GPR for landmine and IED detection including antenna models, soil dispersion and heterogeneity. *Near Surface Geophysics*. [https://doi.org/10.1002/nsg.12282](https://doi.org/10.1002/nsg.12282)
 
-After obtaining and extracting the archive, place the dataset folder so these files exist:
+Commit these six files for the current hosted API; keep the rest of the dataset excluded:
 
 ```text
-dataset\Stadler_et_al_publication_data\Radargram_data\canister_sand\ROHDATA\NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.DAT
-dataset\Stadler_et_al_publication_data\Radargram_data\canister_sand\ROHDATA\NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.PAR
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.DAT
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.PAR
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.DAT
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.PAR
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.DAT
+dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.PAR
 ```
 
-The 7 cm and 16 cm profile pairs must be in the same `ROHDATA` folder. The `.gitignore` excludes `dataset/`, the extracted root dataset folder, and the downloaded archive so these data files are not committed accidentally.
+The root `.gitignore` excludes `dataset/`, so these six files must be explicitly force-added when preparing the deployment commit. The remaining dataset files are not needed by the current three-profile API.
 
 ## Local setup (Windows PowerShell)
 

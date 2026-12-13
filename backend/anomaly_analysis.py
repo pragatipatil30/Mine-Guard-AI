@@ -43,7 +43,7 @@ def extract_trace_features(amplitudes: np.ndarray, distances_m: np.ndarray,
             mask = (time_axis >= window_start - EPSILON) & (time_axis <= end + EPSILON)
         if np.any(mask):
             label_end = min(window_start + window_width_ns, end)
-            columns[f"window_{window_index}_rms_{window_start:.3f}_{label_end:.3f}ns"] = (
+            columns[f"window_{window_index}_rms"] = (
                 np.sqrt(np.mean(matrix[:, mask] ** 2, axis=1))
             )
             window_index += 1

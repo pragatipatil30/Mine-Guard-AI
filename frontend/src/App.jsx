@@ -2,7 +2,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:5000";
+const API = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000").replace(/\/+$/, "");
+
+// These IDs are matched to the saved Colab report filenames and backend profile metadata.
+const EXPERIMENT_PROFILE_IDS = {
+  NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM:
+    "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM",
+  NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM:
+    "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM",
+  NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM:
+    "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM",
+};
 
 const fmt = (value, digits = 2) =>
   Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
@@ -409,6 +419,11 @@ function App() {
   const [anomalyLoading, setAnomalyLoading] = useState(true);
   const [anomalyError, setAnomalyError] = useState("");
   const [pcaComponents, setPcaComponents] = useState(2);
+  const [experimentData, setExperimentData] = useState(null);
+  const [experimentLoading, setExperimentLoading] = useState(true);
+  const [experimentError, setExperimentError] = useState("");
+  const [experimentRetry, setExperimentRetry] = useState(0);
+  const [showAllExperimentRanks, setShowAllExperimentRanks] = useState(false);
 
   const [profilesLoading, setProfilesLoading] = useState(true);
   const [analysisLoading, setAnalysisLoading] = useState(true);
@@ -523,6 +538,54 @@ function App() {
     [profiles, selectedId]
   );
 
+  const experimentProfileId =
+    EXPERIMENT_PROFILE_IDS[selected?.file_identifier] || "";
+
+  useEffect(() => {
+    if (!selectedId) return undefined;
+
+    const controller = new AbortController();
+    setExperimentLoading(true);
+    setExperimentError("");
+    setExperimentData(null);
+    setShowAllExperimentRanks(false);
+
+    if (!experimentProfileId) {
+      setExperimentError(
+        "No saved Isolation Forest experiment is mapped to this selected profile."
+      );
+      setExperimentLoading(false);
+      return () => controller.abort();
+    }
+
+    fetch(
+      `${API}/api/experiment/isolation-forest?profile=${encodeURIComponent(experimentProfileId)}`,
+      { signal: controller.signal }
+    )
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) {
+          throw Error(result.error || "Saved Isolation Forest results could not be loaded.");
+        }
+        if (result?.profile?.profile_id !== experimentProfileId || !Array.isArray(result.rankings)) {
+          throw Error("The experiment response does not match the selected profile.");
+        }
+        return result;
+      })
+      .then((result) => {
+        setExperimentData(result);
+        setExperimentLoading(false);
+      })
+      .catch((requestError) => {
+        if (requestError.name !== "AbortError") {
+          setExperimentError(requestError.message || "Could not load saved experiment results.");
+          setExperimentLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [selectedId, experimentProfileId, experimentRetry]);
+
   const data =
     analysis && String(analysis.profile.id) === String(selectedId)
       ? analysis
@@ -552,6 +615,21 @@ function App() {
 
   const isolationForestAvailable =
     anomalyData?.isolation_forest?.available === true;
+
+  const experimentRankedTraces = useMemo(() => {
+    if (!Array.isArray(experimentData?.rankings)) return [];
+    return [...experimentData.rankings].sort(
+      (a, b) => Number(a.isolation_forest_rank) - Number(b.isolation_forest_rank)
+    );
+  }, [experimentData]);
+
+  const experimentComparisons = experimentData?.method_comparisons || [];
+  const isolationForestBaselineComparison = experimentComparisons.find(
+    (item) => item.method_a?.includes("Isolation Forest") && item.method_b?.toLowerCase().includes("baseline")
+  );
+  const isolationForestPcaComparison = experimentComparisons.find(
+    (item) => item.method_a?.includes("Isolation Forest") && item.method_b?.toLowerCase().includes("pca")
+  );
 
   return (
     <div className="app-shell">
@@ -1233,6 +1311,127 @@ function App() {
                     </p>
                   </div>
                 )}
+
+                <section className="iforest-panel" aria-live="polite">
+                  <div className="iforest-header">
+                    <div>
+                      <p className="eyebrow">SAVED BLOCKED-FOLD EXPERIMENT · RAW PROFILES</p>
+                      <h3>Isolation Forest-based experimental signal-novelty ranking for researcher review.</h3>
+                      <p>
+                        Held-out trace percentiles come from the completed Colab experiment.
+                        They are profile-relative novelty rankings, not classifications or probabilities.
+                      </p>
+                    </div>
+                    <span className="iforest-status-tag">EXPERIMENTAL · HELD-OUT</span>
+                  </div>
+
+                  {experimentLoading && (
+                    <div className="iforest-state">
+                      <span className="spinner small" />
+                      Loading saved Isolation Forest rankings for this profile…
+                    </div>
+                  )}
+
+                  {!experimentLoading && experimentError && (
+                    <div className="iforest-error" role="alert">
+                      <span>{experimentError}</span>
+                      <button onClick={() => setExperimentRetry((count) => count + 1)}>
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  {!experimentLoading && !experimentError && experimentData && (
+                    <>
+                      <div className="iforest-meta-grid">
+                        <div><span>PROFILE</span><strong>{experimentData.profile.filename}</strong></div>
+                        <div><span>SPATIAL VALIDATION</span><strong>{experimentData.experiment.fold_count} contiguous folds</strong></div>
+                        <div><span>BUFFER</span><strong>{experimentData.experiment.buffer_traces} traces</strong></div>
+                        <div><span>PRIMARY RANDOM SEED</span><strong>{experimentData.experiment.random_seed}</strong></div>
+                      </div>
+
+                      <div className="iforest-comparisons">
+                        {[
+                          ["Isolation Forest vs robust baseline", isolationForestBaselineComparison],
+                          ["Isolation Forest vs PCA", isolationForestPcaComparison],
+                        ].map(([label, comparison]) => (
+                          <div className="iforest-comparison-card" key={label}>
+                            <span>{label}</span>
+                            <strong>
+                              {Number.isFinite(comparison?.spearman_rank_correlation)
+                                ? comparison.spearman_rank_correlation.toFixed(2)
+                                : "—"}
+                              <small> rank correlation</small>
+                            </strong>
+                            <small>
+                              Top-five overlap: {Number.isInteger(comparison?.top_five_overlap_count)
+                                ? `${comparison.top_five_overlap_count} / 5`
+                                : "—"}
+                            </small>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="iforest-seeds">
+                        <span className="iforest-subhead">SEED SENSITIVITY · compared with seed 42</span>
+                        <div>
+                          {(experimentData.seed_sensitivity || []).map((item) => (
+                            <span className="iforest-seed-chip" key={item.seed}>
+                              Seed {item.seed}: ρ {Number.isFinite(item.spearman_vs_primary_seed)
+                                ? item.spearman_vs_primary_seed.toFixed(2)
+                                : "—"} · top-5 {Number.isInteger(item.top_five_overlap_with_primary_seed)
+                                ? `${item.top_five_overlap_with_primary_seed}/5`
+                                : "—"} · Δ percentile {Number.isFinite(item.mean_absolute_percentile_change)
+                                ? item.mean_absolute_percentile_change.toFixed(1)
+                                : "—"}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="iforest-list-heading">
+                        <strong>Held-out novelty rankings</strong>
+                        <span>Showing {showAllExperimentRanks ? experimentRankedTraces.length : Math.min(10, experimentRankedTraces.length)} of {experimentRankedTraces.length} traces · higher percentile indicates a more unusual profile-relative score</span>
+                      </div>
+                      <div className="iforest-table-wrap">
+                        <div className="iforest-table-head">
+                          <span>RANK</span><span>TRACE / DISTANCE</span><span>NOVELTY PERCENTILE</span><span>ROBUST BASELINE SCORE</span><span>PCA RECONSTRUCTION ERROR</span>
+                        </div>
+                        <div className="iforest-table-body">
+                          {experimentRankedTraces
+                            .slice(0, showAllExperimentRanks ? undefined : 10)
+                            .map((trace) => (
+                              <div className="iforest-table-row" key={trace.trace_number}>
+                                <strong>#{trace.isolation_forest_rank}</strong>
+                                <span>Trace {trace.trace_number}<small>{fmt(trace.distance_m, 3)} m</small></span>
+                                <span>{Number.isFinite(trace.isolation_forest_heldout_novelty_percentile)
+                                  ? `${trace.isolation_forest_heldout_novelty_percentile.toFixed(1)}%`
+                                  : "—"}</span>
+                                <span>{Number.isFinite(trace.robust_baseline_score)
+                                  ? trace.robust_baseline_score.toFixed(3)
+                                  : "—"}</span>
+                                <span>{Number.isFinite(trace.pca_reconstruction_error)
+                                  ? trace.pca_reconstruction_error.toFixed(5)
+                                  : "—"}</span>
+                              </div>
+                            ))}
+                        </div>
+                      </div>
+                      {experimentRankedTraces.length > 10 && (
+                        <button
+                          className="iforest-expand-button"
+                          onClick={() => setShowAllExperimentRanks((show) => !show)}
+                        >
+                          {showAllExperimentRanks ? "Show top 10" : "Show all 51 traces"}
+                        </button>
+                      )}
+
+                      <p className="iforest-disclaimer">
+                        {experimentData.disclaimer} Descriptive ranking agreement is not predictive evaluation; the experiment has no per-trace ground-truth labels.
+                      </p>
+                    </>
+                  )}
+                </section>
 
                 <div className="ranking-disclaimer">
                   <Icon name="info" size={16} />

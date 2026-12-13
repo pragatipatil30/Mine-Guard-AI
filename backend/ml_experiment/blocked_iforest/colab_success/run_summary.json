@@ -1,0 +1,707 @@
+{
+  "experiment": "Comparative profile-wise, buffered spatial Isolation Forest novelty-ranking experiment",
+  "status": "completed_with_isolation_forest",
+  "input_feature_csv": "/content/MineGuard_fixed2/backend/ml_experiment/trace_features.csv",
+  "output_directory": "/content/MineGuard_fixed2/backend/ml_experiment/blocked_iforest",
+  "retained_profiles": [
+    "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.DAT",
+    "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.DAT",
+    "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.DAT",
+    "NEW_PROFILES_LEHM_0_GRAD_MP_PLUS_0CM_NEW_DEBYE_2023_2.DAT",
+    "NEW_PROFILES_SCHOTTER_0_GRAD_MOERSER_SCHOTTER_MOERSER_0GRAD.DAT"
+  ],
+  "validation": {
+    "retained_rows": 255,
+    "profiles": 5,
+    "traces_per_profile": 51,
+    "numeric_model_features_per_trace": 10,
+    "csv_features_match_raw_recomputation": true,
+    "category_filename_trace_number_used_as_model_features": false
+  },
+  "feature_columns": [
+    "rms_amplitude",
+    "maximum_absolute_amplitude",
+    "window_0_rms",
+    "window_1_rms",
+    "window_2_rms",
+    "window_3_rms",
+    "window_4_rms",
+    "window_5_rms",
+    "window_6_rms",
+    "local_rms_contrast"
+  ],
+  "isolation_forest": {
+    "dependency": {
+      "available": true,
+      "package_version": "1.6.1",
+      "error_type": null,
+      "error_message": null,
+      "traceback": null
+    },
+    "primary_seed": 42,
+    "seed_sensitivity_seeds": [
+      7,
+      21,
+      42,
+      84
+    ],
+    "n_estimators": 100,
+    "contamination": "auto; no thresholded classifications are reported",
+    "folds": 5,
+    "fold_method": "contiguous spatial held-out blocks",
+    "buffer_traces": 2,
+    "heldout_score": "Percentile of each held-out novelty score (-score_samples) against the corresponding fold's training novelty scores."
+  },
+  "comparisons": "Within-profile Spearman rank correlation and top-five overlap. These describe ranking agreement only. The robust baseline is profile-wide; PCA and Isolation Forest use buffered cross-fitting.",
+  "evaluation_limits": [
+    "No trace-level ground-truth labels are used or available here.",
+    "No accuracy, precision, recall, or F1 is calculated.",
+    "Novelty rankings are exploratory and are not target detections.",
+    "Only 51 traces are available per profile and neighboring traces are correlated.",
+    "All retained profiles contain targets; there is no target-free baseline.",
+    "Different target and soil profiles are analyzed separately, not pooled."
+  ],
+  "profiles": [
+    {
+      "profile_id": "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM",
+      "filename": "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_0CM.DAT",
+      "traces": 51,
+      "numeric_features": 10,
+      "matrix_shape": [
+        51,
+        7791
+      ],
+      "isolation_forest_ran": true,
+      "folds": [
+        {
+          "fold": 1,
+          "heldout_trace_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "training_trace_count": 38,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 2,
+          "heldout_trace_numbers": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 3,
+          "heldout_trace_numbers": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 4,
+          "heldout_trace_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 5,
+          "heldout_trace_numbers": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "training_trace_count": 39,
+          "buffer_traces_each_side": 2
+        }
+      ],
+      "pca_components": 2,
+      "pca_component_sensitivity": [
+        {
+          "components": 1,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9195475113122171
+        },
+        {
+          "components": 2,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9999999999999999
+        },
+        {
+          "components": 3,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9801809954751131
+        },
+        {
+          "components": 4,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.835022624434389
+        },
+        {
+          "components": 5,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.6526696832579185
+        }
+      ]
+    },
+    {
+      "profile_id": "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM",
+      "filename": "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_7CM.DAT",
+      "traces": 51,
+      "numeric_features": 10,
+      "matrix_shape": [
+        51,
+        7791
+      ],
+      "isolation_forest_ran": true,
+      "folds": [
+        {
+          "fold": 1,
+          "heldout_trace_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "training_trace_count": 38,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 2,
+          "heldout_trace_numbers": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 3,
+          "heldout_trace_numbers": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 4,
+          "heldout_trace_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 5,
+          "heldout_trace_numbers": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "training_trace_count": 39,
+          "buffer_traces_each_side": 2
+        }
+      ],
+      "pca_components": 2,
+      "pca_component_sensitivity": [
+        {
+          "components": 1,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9897737556561086
+        },
+        {
+          "components": 2,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9999999999999999
+        },
+        {
+          "components": 3,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.8520361990950226
+        },
+        {
+          "components": 4,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.6118552036199095
+        },
+        {
+          "components": 5,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.6254298642533936
+        }
+      ]
+    },
+    {
+      "profile_id": "canister_sand/NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM",
+      "filename": "NEW_PROFILES_SAND_0_GRAD_KANISTER_LIEG_PLUS_16CM.DAT",
+      "traces": 51,
+      "numeric_features": 10,
+      "matrix_shape": [
+        51,
+        7791
+      ],
+      "isolation_forest_ran": true,
+      "folds": [
+        {
+          "fold": 1,
+          "heldout_trace_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "training_trace_count": 38,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 2,
+          "heldout_trace_numbers": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 3,
+          "heldout_trace_numbers": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 4,
+          "heldout_trace_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 5,
+          "heldout_trace_numbers": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "training_trace_count": 39,
+          "buffer_traces_each_side": 2
+        }
+      ],
+      "pca_components": 2,
+      "pca_component_sensitivity": [
+        {
+          "components": 1,
+          "top_five_overlap_with_selected": 4,
+          "spearman_rank_correlation_with_selected": 0.9442533936651584
+        },
+        {
+          "components": 2,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9999999999999999
+        },
+        {
+          "components": 3,
+          "top_five_overlap_with_selected": 4,
+          "spearman_rank_correlation_with_selected": 0.93420814479638
+        },
+        {
+          "components": 4,
+          "top_five_overlap_with_selected": 4,
+          "spearman_rank_correlation_with_selected": 0.8846153846153845
+        },
+        {
+          "components": 5,
+          "top_five_overlap_with_selected": 4,
+          "spearman_rank_correlation_with_selected": 0.7132126696832579
+        }
+      ]
+    },
+    {
+      "profile_id": "metal_plate_sand_silty_clay/NEW_PROFILES_LEHM_0_GRAD_MP_PLUS_0CM_NEW_DEBYE_2023_2",
+      "filename": "NEW_PROFILES_LEHM_0_GRAD_MP_PLUS_0CM_NEW_DEBYE_2023_2.DAT",
+      "traces": 51,
+      "numeric_features": 10,
+      "matrix_shape": [
+        51,
+        7791
+      ],
+      "isolation_forest_ran": true,
+      "folds": [
+        {
+          "fold": 1,
+          "heldout_trace_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "training_trace_count": 38,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 2,
+          "heldout_trace_numbers": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 3,
+          "heldout_trace_numbers": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 4,
+          "heldout_trace_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 5,
+          "heldout_trace_numbers": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "training_trace_count": 39,
+          "buffer_traces_each_side": 2
+        }
+      ],
+      "pca_components": 2,
+      "pca_component_sensitivity": [
+        {
+          "components": 1,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.7237104072398189
+        },
+        {
+          "components": 2,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9999999999999999
+        },
+        {
+          "components": 3,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9391855203619909
+        },
+        {
+          "components": 4,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.8683257918552036
+        },
+        {
+          "components": 5,
+          "top_five_overlap_with_selected": 2,
+          "spearman_rank_correlation_with_selected": 0.7347511312217194
+        }
+      ]
+    },
+    {
+      "profile_id": "mortar_shell_gravel/NEW_PROFILES_SCHOTTER_0_GRAD_MOERSER_SCHOTTER_MOERSER_0GRAD",
+      "filename": "NEW_PROFILES_SCHOTTER_0_GRAD_MOERSER_SCHOTTER_MOERSER_0GRAD.DAT",
+      "traces": 51,
+      "numeric_features": 10,
+      "matrix_shape": [
+        51,
+        7791
+      ],
+      "isolation_forest_ran": true,
+      "folds": [
+        {
+          "fold": 1,
+          "heldout_trace_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "training_trace_count": 38,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 2,
+          "heldout_trace_numbers": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 3,
+          "heldout_trace_numbers": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 4,
+          "heldout_trace_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "training_trace_count": 37,
+          "buffer_traces_each_side": 2
+        },
+        {
+          "fold": 5,
+          "heldout_trace_numbers": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "training_trace_count": 39,
+          "buffer_traces_each_side": 2
+        }
+      ],
+      "pca_components": 2,
+      "pca_component_sensitivity": [
+        {
+          "components": 1,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9685972850678732
+        },
+        {
+          "components": 2,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.9999999999999999
+        },
+        {
+          "components": 3,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.8597285067873303
+        },
+        {
+          "components": 4,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.7276018099547511
+        },
+        {
+          "components": 5,
+          "top_five_overlap_with_selected": 5,
+          "spearman_rank_correlation_with_selected": 0.7104977375565611
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    "per_profile_rankings.csv",
+    "method_comparison.csv",
+    "seed_sensitivity.csv",
+    "run_summary.json"
+  ]
+}

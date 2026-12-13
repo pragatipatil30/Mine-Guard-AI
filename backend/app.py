@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 from typing import Any
 
@@ -11,10 +12,24 @@ from flask_cors import CORS
 
 from gpr_reader import read_reflexw_profile
 from anomaly_analysis import extract_trace_features, score_profile_features, score_pca_novelty, _spearman_rank_correlation
+from experiment_reports import (
+    APPROVED_PROFILE_IDS,
+    ExperimentReportError,
+    load_profile_experiment_report,
+)
 
 app = Flask(__name__)
-# Keep cross-origin requests available to the separate Vite development server.
-CORS(app)
+# Keep local development permissive unless a production origin allowlist is set.
+configured_origins = os.environ.get("CORS_ORIGINS")
+allowed_origins = (
+    [origin.strip().rstrip("/") for origin in configured_origins.split(",") if origin.strip()]
+    if configured_origins
+    else []
+)
+if allowed_origins:
+    CORS(app, origins=allowed_origins)
+else:
+    CORS(app)
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 PROFILE_DIR = (
@@ -315,8 +330,23 @@ def anomaly():
             "buried-object detection, mine classification, probability, or operational demining capability."
         ),
     })
+@app.get("/api/experiment/isolation-forest")
+def saved_isolation_forest_experiment():
+    """Serve validated, saved Colab rankings without fitting a model."""
+    profile_id = request.args.get("profile", type=str)
+    if profile_id is None or not profile_id:
+        return _error("Query parameter 'profile' is required.", 400)
+    if profile_id not in APPROVED_PROFILE_IDS:
+        return _error("Unknown experiment profile ID.", 400)
+
+    try:
+        report = load_profile_experiment_report(profile_id)
+    except (ExperimentReportError, KeyError, TypeError, AttributeError, IndexError) as exc:
+        return _error(
+            f"Saved Isolation Forest reports are unavailable or invalid: {exc}",
+            503,
+        )
+    return jsonify(report)
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
-
-
-

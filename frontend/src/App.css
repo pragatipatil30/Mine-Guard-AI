@@ -529,3 +529,245 @@
   font-size: 13px;
   letter-spacing: 0;
 }
+
+/* Saved blocked-fold Isolation Forest experiment */
+.iforest-panel {
+  margin-top: 18px;
+  padding: 16px;
+  background: linear-gradient(145deg, rgba(34,50,72,.72), rgba(22,34,53,.78));
+  border: 1px solid rgba(85,214,190,.22);
+  border-radius: 9px;
+}
+.iforest-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.iforest-header h3 {
+  max-width: 850px;
+  margin: 0 0 6px;
+  color: #eaf5f5;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.iforest-header p:not(.eyebrow) {
+  max-width: 760px;
+  margin: 0;
+  color: #a7b8cb;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.iforest-status-tag {
+  flex: none;
+  padding: 5px 7px;
+  color: #f0c681;
+  background: rgba(240,198,129,.08);
+  border: 1px solid rgba(240,198,129,.18);
+  border-radius: 4px;
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 7px;
+  letter-spacing: .45px;
+}
+.iforest-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 55px;
+  color: #aabbd0;
+  font-size: 10px;
+}
+.iforest-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  color: #ffd2c9;
+  background: #382936;
+  border: 1px solid rgba(240,141,146,.24);
+  border-radius: 7px;
+  font-size: 9px;
+}
+.iforest-error button,
+.iforest-expand-button {
+  flex: none;
+  padding: 6px 9px;
+  color: #bfece5;
+  background: #17283a;
+  border: 1px solid rgba(85,214,190,.25);
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 8px;
+}
+.iforest-error button:hover,
+.iforest-expand-button:hover {
+  border-color: rgba(85,214,190,.6);
+  background: #20364a;
+}
+.iforest-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+.iforest-meta-grid > div,
+.iforest-comparison-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  background: rgba(16,24,39,.45);
+  border: 1px solid rgba(138,180,248,.1);
+  border-radius: 6px;
+}
+.iforest-meta-grid span,
+.iforest-comparison-card > span,
+.iforest-subhead {
+  color: #8296ae;
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 7px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.iforest-meta-grid strong {
+  overflow: hidden;
+  color: #dcebe9;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iforest-comparisons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.iforest-comparison-card strong {
+  color: #dcebe9;
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 13px;
+}
+.iforest-comparison-card strong small {
+  color: #94a8be;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+}
+.iforest-comparison-card > small {
+  color: #94a8be;
+  font-size: 8px;
+}
+.iforest-seeds {
+  display: grid;
+  gap: 7px;
+  margin: 13px 0 16px;
+}
+.iforest-seeds > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.iforest-seed-chip {
+  padding: 4px 6px;
+  color: #b8c8d9;
+  background: #162438;
+  border: 1px solid rgba(138,180,248,.12);
+  border-radius: 4px;
+  font-size: 8px;
+}
+.iforest-list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 3px 8px;
+  border-bottom: 1px solid rgba(138,180,248,.13);
+}
+.iforest-list-heading strong {
+  color: #dce8f1;
+  font-size: 10px;
+}
+.iforest-list-heading span {
+  color: #8296ae;
+  font-size: 8px;
+  text-align: right;
+}
+.iforest-table-wrap {
+  overflow-x: auto;
+}
+.iforest-table-head,
+.iforest-table-row {
+  display: grid;
+  grid-template-columns: 48px minmax(110px, 1.1fr) minmax(115px, 1fr) minmax(130px, 1.2fr) minmax(140px, 1.25fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 650px;
+}
+.iforest-table-head {
+  padding: 8px 5px 6px;
+  color: #8296ae;
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 7px;
+  letter-spacing: .4px;
+}
+.iforest-table-row {
+  min-height: 37px;
+  padding: 4px 5px;
+  border-top: 1px solid rgba(138,180,248,.07);
+  color: #cbd8e6;
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 9px;
+}
+.iforest-table-row > strong {
+  color: var(--teal);
+}
+.iforest-table-row > span:not(:nth-child(2)) {
+  color: #dcebe9;
+}
+.iforest-table-row > span:nth-child(2) small {
+  display: block;
+  margin-top: 2px;
+  color: #8fa2b8;
+  font-size: 8px;
+}
+.iforest-expand-button {
+  display: block;
+  margin: 10px auto 0;
+}
+.iforest-disclaimer {
+  margin: 11px 0 0;
+  color: #9baec2;
+  font-size: 8px;
+  line-height: 1.6;
+}
+@media(max-width:700px) {
+  .iforest-header {
+    flex-direction: column;
+  }
+  .iforest-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iforest-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .iforest-list-heading span {
+    text-align: left;
+  }
+}
+@media(max-width:430px) {
+  .iforest-panel {
+    padding: 12px;
+  }
+  .iforest-comparisons {
+    grid-template-columns: 1fr;
+  }
+  .iforest-meta-grid strong {
+    font-size: 8px;
+  }
+}
