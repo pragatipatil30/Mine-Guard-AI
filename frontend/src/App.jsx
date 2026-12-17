@@ -1401,7 +1401,7 @@ function App() {
                         <div>
                           {(experimentData.seed_sensitivity || []).map((item) => (
                             <span className="iforest-seed-chip" key={item.seed}>
-                              Seed {item.seed}: ρ {Number.isFinite(item.spearman_vs_primary_seed)
+                              Seed {item.seed}: ρ {Number.isFinite(item.spearman_vs_primary_seed)
                                 ? item.spearman_vs_primary_seed.toFixed(2)
                                 : "—"} · top-5 {Number.isInteger(item.top_five_overlap_with_primary_seed)
                                 ? `${item.top_five_overlap_with_primary_seed}/5`
