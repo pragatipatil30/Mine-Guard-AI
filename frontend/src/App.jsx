@@ -1412,7 +1412,7 @@ function App() {
                           ))}
                         </div>
                         <p className="iforest-seed-note">
-                          Spearman (ρ) measures ranking agreement with seed 42.
+                          Spearman (ρ) measures ranking agreement with seed 42.
                           Top-5 overlap counts shared traces among the five highest-ranked.
                           Δ percentile is the mean absolute change in novelty percentile.
                           These metrics describe ranking stability, not detection accuracy.
