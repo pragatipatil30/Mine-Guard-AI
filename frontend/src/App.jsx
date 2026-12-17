@@ -15,7 +15,7 @@ const EXPERIMENT_PROFILE_IDS = {
 };
 
 const fmt = (value, digits = 2) =>
-  Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
+  Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "â€”";
 
 const isValidDistanceRange = (range) =>
   Array.isArray(range) &&
@@ -263,7 +263,7 @@ function Radargram({
         </div>
 
         <span className={`amplitude-chip ${original ? "" : "processed"}`}>
-          {original ? "Raw amplitude" : "Normalized · ±1"}
+          {original ? "Raw amplitude" : "Normalized Â· Â±1"}
         </span>
       </div>
 
@@ -278,7 +278,7 @@ function Radargram({
       </div>
 
       <div className="heatmap-legend">
-        <span>−{original ? "max" : "1"}</span>
+        <span>âˆ’{original ? "max" : "1"}</span>
         <i className="diverging-scale" />
         <span>+{original ? "max" : "1"}</span>
 
@@ -672,6 +672,10 @@ function App() {
             <Icon name="radar" />
             <span>Anomaly ranking</span>
           </a>
+          <a className="nav-item" href="#processing-details">
+            <Icon name="activity" />
+            <span>Processing details</span>
+          </a>
         </nav>
 
         <div className="sidebar-spacer" />
@@ -680,7 +684,7 @@ function App() {
           <span className="dataset-dot" />
           <div>
             <strong>Research dataset</strong>
-            <small>Canister · sand</small>
+            <small>Canister Â· sand</small>
           </div>
         </div>
 
@@ -715,14 +719,16 @@ function App() {
           <section id="overview" className="intro-row">
             <div>
               <p className="eyebrow intro-eyebrow">
-                GROUND PENETRATING RADAR · SANDBOX DATA
+                GROUND PENETRATING RADAR Â· SANDBOX DATA
               </p>
 
               <h1>Signal research dashboard</h1>
 
               <p className="intro-copy">
-                Explore how antenna elevation changes a measured GPR profile.
-                Choose a scan to inspect its radargram and signal energy.
+                Explore how antenna elevation affects measured Ground Penetrating Radar
+               (GPR) signals. Compare radargrams, signal features, and experimental
+               anomaly rankings to support research and interpretation.
+
               </p>
             </div>
 
@@ -797,6 +803,11 @@ function App() {
                 );
               })}
             </div>
+            <p className="profile-comparison-note">
+              Same canister-in-sand dataset, measured at three antenna
+              elevations. Select a height to compare its radargram and
+              signal characteristics.
+            </p>
 
             {selected?.file_identifier && (
               <div className="file-id">
@@ -837,7 +848,7 @@ function App() {
               <div>
                 <strong>Loading radar profile</strong>
                 <span>
-                  Reading scan data and preparing the visualization…
+                  Reading scan data and preparing the visualizationâ€¦
                 </span>
               </div>
             </section>
@@ -846,7 +857,7 @@ function App() {
           {analysisLoading && data && (
             <div className="refresh-note">
               <span className="spinner small" />
-              Loading selected profile…
+              Loading selected profileâ€¦
             </div>
           )}
 
@@ -887,7 +898,7 @@ function App() {
                   <div>
                     <span className="metric-label">PROFILE DISTANCE</span>
                     <strong>
-                      {fmt(data.axes.distance_range[0])}–
+                      {fmt(data.axes.distance_range[0])}â€“
                       {fmt(data.axes.distance_range[1])}
                       <em>m</em>
                     </strong>
@@ -920,7 +931,7 @@ function App() {
                 </div>
 
                 <span className="matrix-chip">
-                  {data.dimensions.traces} ×{" "}
+                  {data.dimensions.traces} Ã—{" "}
                   {data.dimensions.display_time_samples} display points
                 </span>
               </section>
@@ -928,7 +939,7 @@ function App() {
               <section className="radar-grid">
                 <Radargram
                   title="Original signal"
-                  subtitle="01 · UNPROCESSED"
+                  subtitle="01 Â· UNPROCESSED"
                   matrix={data.amplitude_data.original}
                   distance={data.axes.distance}
                   time={data.axes.time_two_way_ns}
@@ -939,7 +950,7 @@ function App() {
 
                 <Radargram
                   title="Background-removed"
-                  subtitle="02 · NORMALIZED"
+                  subtitle="02 Â· NORMALIZED"
                   matrix={data.amplitude_data.background_removed_normalized}
                   distance={data.axes.distance}
                   time={data.axes.time_two_way_ns}
@@ -1070,7 +1081,6 @@ function App() {
                     {rankedTraces.length} traces analysed
                   </span>
                 </div>
-
                 <div className="model-status-grid">
                   <div className="model-status-card">
                     <span className="model-status-label">
@@ -1082,6 +1092,10 @@ function App() {
                     <small>
                       Robust profile-relative feature scoring
                     </small>
+                    <p className="model-method-note">
+                        Uses robust signal-feature statistics to rank unusual traces
+                        within the selected profile. No trained classifier is used.
+                    </p>
                   </div>
 
                   <div className="model-status-card">
@@ -1096,7 +1110,7 @@ function App() {
                       }
                     >
                       {anomalyLoading
-                        ? "Checking…"
+                        ? "Checkingâ€¦"
                         : isolationForestAvailable
                           ? "Available"
                           : "Not available"}
@@ -1111,7 +1125,7 @@ function App() {
                 {anomalyLoading && (
                   <div className="anomaly-loading">
                     <span className="spinner small" />
-                    Calculating relative trace rankings…
+                    Calculating relative trace rankingsâ€¦
                   </div>
                 )}
 
@@ -1203,7 +1217,7 @@ function App() {
                                   />
                                 </div>
                                 <small>
-                                  {rankPercentile.toFixed(0)}% rank percentile · not a probability
+                                  {rankPercentile.toFixed(0)}% rank percentile Â· not a probability
                                 </small>
                               </div>
                             </div>
@@ -1225,7 +1239,7 @@ function App() {
                   <div className="pca-ranking-panel">
                     <div className="pca-ranking-header">
                       <div>
-                        <p className="eyebrow">NUMPY SVD MODEL · RAW PROFILE</p>
+                        <p className="eyebrow">NUMPY SVD MODEL Â· RAW PROFILE</p>
                         <h3>PCA-based experimental signal-novelty ranking for researcher review.</h3>
                         <p>
                           Reconstruction error measures how poorly each held-out trace's
@@ -1250,7 +1264,7 @@ function App() {
                       <div>
                         <span>BASELINE TOP 5 OVERLAP</span>
                         <strong>
-                          {anomalyData.pca_anomaly.baseline_comparison?.top_five_overlap_count ?? "—"} / 5
+                          {anomalyData.pca_anomaly.baseline_comparison?.top_five_overlap_count ?? "â€”"} / 5
                         </strong>
                       </div>
                       <div>
@@ -1264,13 +1278,13 @@ function App() {
                       <div>
                         <span>BLOCK HOLDOUTS</span>
                         <strong>
-                          {anomalyData.pca_anomaly.cross_validation?.block_count ?? "—"} blocks
+                          {anomalyData.pca_anomaly.cross_validation?.block_count ?? "â€”"} blocks
                         </strong>
                       </div>
                       <div>
                         <span>TRAINING BUFFER</span>
                         <strong>
-                          {anomalyData.pca_anomaly.cross_validation?.buffer_traces ?? "—"} traces
+                          {anomalyData.pca_anomaly.cross_validation?.buffer_traces ?? "â€”"} traces
                         </strong>
                       </div>
                     </div>
@@ -1279,14 +1293,14 @@ function App() {
                       <span className="pca-sensitivity-label">COMPONENT SENSITIVITY</span>
                       {anomalyData.pca_anomaly.component_sensitivity?.map((item, index) => (
                         <span className="pca-sensitivity-chip" key={String(item.components) + "-" + index}>
-                          {item.components} comp · top-5 overlap {item.top_five_overlap_with_selected}/5
+                          {item.components} comp Â· top-5 overlap {item.top_five_overlap_with_selected}/5
                         </span>
                       ))}
                     </div>
 
                     <div className="pca-ranking-subheading">
                       <strong>Highest reconstruction errors</strong>
-                      <span>Held-out traces · raw amplitudes</span>
+                      <span>Held-out traces Â· raw amplitudes</span>
                     </div>
                     <div className="pca-trace-list">
                       {pcaRankedTraces.slice(0, 5).map((trace, index) => (
@@ -1315,20 +1329,20 @@ function App() {
                 <section className="iforest-panel" aria-live="polite">
                   <div className="iforest-header">
                     <div>
-                      <p className="eyebrow">SAVED BLOCKED-FOLD EXPERIMENT · RAW PROFILES</p>
+                      <p className="eyebrow">SAVED BLOCKED-FOLD EXPERIMENT Â· RAW PROFILES</p>
                       <h3>Isolation Forest-based experimental signal-novelty ranking for researcher review.</h3>
                       <p>
                         Held-out trace percentiles come from the completed Colab experiment.
                         They are profile-relative novelty rankings, not classifications or probabilities.
                       </p>
                     </div>
-                    <span className="iforest-status-tag">EXPERIMENTAL · HELD-OUT</span>
+                    <span className="iforest-status-tag">EXPERIMENTAL Â· HELD-OUT</span>
                   </div>
 
                   {experimentLoading && (
                     <div className="iforest-state">
                       <span className="spinner small" />
-                      Loading saved Isolation Forest rankings for this profile…
+                      Loading saved Isolation Forest rankings for this profileâ€¦
                     </div>
                   )}
 
@@ -1350,48 +1364,64 @@ function App() {
                         <div><span>PRIMARY RANDOM SEED</span><strong>{experimentData.experiment.random_seed}</strong></div>
                       </div>
 
+
                       <div className="iforest-comparisons">
-                        {[
+                      {[
                           ["Isolation Forest vs robust baseline", isolationForestBaselineComparison],
                           ["Isolation Forest vs PCA", isolationForestPcaComparison],
-                        ].map(([label, comparison]) => (
-                          <div className="iforest-comparison-card" key={label}>
-                            <span>{label}</span>
-                            <strong>
-                              {Number.isFinite(comparison?.spearman_rank_correlation)
-                                ? comparison.spearman_rank_correlation.toFixed(2)
-                                : "—"}
-                              <small> rank correlation</small>
-                            </strong>
-                            <small>
-                              Top-five overlap: {Number.isInteger(comparison?.top_five_overlap_count)
-                                ? `${comparison.top_five_overlap_count} / 5`
-                                : "—"}
-                            </small>
-                          </div>
-                        ))}
+                          [
+                             "Robust baseline vs PCA",
+                              experimentComparisons.find(
+                               (item) =>
+                                 item.method_a?.toLowerCase().includes("baseline") &&
+                                 item.method_b?.toLowerCase().includes("pca")
+                               ),
+                           ],
+                          ].map(([label, comparison]) => (
+                            <div className="iforest-comparison-card" key={label}>
+                              <span>{label}</span>
+                              <strong>
+                                {Number.isFinite(comparison?.spearman_rank_correlation)
+                                  ? comparison.spearman_rank_correlation.toFixed(2)
+                                  : "â€”"}
+                                <small> rank correlation</small>
+                              </strong>
+                              <small>
+                                 Top-five overlap: {Number.isInteger(comparison?.top_five_overlap_count)
+                                 ? `${comparison.top_five_overlap_count} / 5`
+                                 : "â€”"}
+                              </small>
+                            </div>
+                         ))}
                       </div>
 
+
                       <div className="iforest-seeds">
-                        <span className="iforest-subhead">SEED SENSITIVITY · compared with seed 42</span>
+                        <span className="iforest-subhead">SEED SENSITIVITY Â· compared with seed 42</span>
                         <div>
                           {(experimentData.seed_sensitivity || []).map((item) => (
                             <span className="iforest-seed-chip" key={item.seed}>
-                              Seed {item.seed}: ρ {Number.isFinite(item.spearman_vs_primary_seed)
+                              Seed {item.seed}: Ï {Number.isFinite(item.spearman_vs_primary_seed)
                                 ? item.spearman_vs_primary_seed.toFixed(2)
-                                : "—"} · top-5 {Number.isInteger(item.top_five_overlap_with_primary_seed)
+                                : "â€”"} Â· top-5 {Number.isInteger(item.top_five_overlap_with_primary_seed)
                                 ? `${item.top_five_overlap_with_primary_seed}/5`
-                                : "—"} · Δ percentile {Number.isFinite(item.mean_absolute_percentile_change)
+                                : "â€”"} Â· Î” percentile {Number.isFinite(item.mean_absolute_percentile_change)
                                 ? item.mean_absolute_percentile_change.toFixed(1)
-                                : "—"}
+                                : "â€”"}
                             </span>
                           ))}
                         </div>
+                        <p className="iforest-seed-note">
+                          Spearman (Ï) measures ranking agreement with seed 42.
+                          Top-5 overlap counts shared traces among the five highest-ranked.
+                          Î” percentile is the mean absolute change in novelty percentile.
+                          These metrics describe ranking stability, not detection accuracy.
+                        </p>
                       </div>
 
                       <div className="iforest-list-heading">
                         <strong>Held-out novelty rankings</strong>
-                        <span>Showing {showAllExperimentRanks ? experimentRankedTraces.length : Math.min(10, experimentRankedTraces.length)} of {experimentRankedTraces.length} traces · higher percentile indicates a more unusual profile-relative score</span>
+                        <span>Showing {showAllExperimentRanks ? experimentRankedTraces.length : Math.min(10, experimentRankedTraces.length)} of {experimentRankedTraces.length} traces Â· higher percentile indicates a more unusual profile-relative score</span>
                       </div>
                       <div className="iforest-table-wrap">
                         <div className="iforest-table-head">
@@ -1406,13 +1436,13 @@ function App() {
                                 <span>Trace {trace.trace_number}<small>{fmt(trace.distance_m, 3)} m</small></span>
                                 <span>{Number.isFinite(trace.isolation_forest_heldout_novelty_percentile)
                                   ? `${trace.isolation_forest_heldout_novelty_percentile.toFixed(1)}%`
-                                  : "—"}</span>
+                                  : "â€”"}</span>
                                 <span>{Number.isFinite(trace.robust_baseline_score)
                                   ? trace.robust_baseline_score.toFixed(3)
-                                  : "—"}</span>
+                                  : "â€”"}</span>
                                 <span>{Number.isFinite(trace.pca_reconstruction_error)
                                   ? trace.pca_reconstruction_error.toFixed(5)
-                                  : "—"}</span>
+                                  : "â€”"}</span>
                               </div>
                             ))}
                         </div>
@@ -1515,7 +1545,7 @@ function App() {
 
                     <div>
                       <dt>Matrix orientation</dt>
-                      <dd>Traces × time samples</dd>
+                      <dd>Traces Ã— time samples</dd>
                     </div>
 
                     <div>
@@ -1544,7 +1574,7 @@ function App() {
 
             <p>
               <strong>
-                Research prototype — not an operational detection system.
+                Research prototype â€” not an operational detection system.
               </strong>
               <br />
               Visual patterns and signal-energy summaries are exploratory.
@@ -1552,7 +1582,7 @@ function App() {
               mine or other buried object.
             </p>
 
-            <span className="footer-source">GPR · LAB VIEW</span>
+            <span className="footer-source">GPR Â· LAB VIEW</span>
           </footer>
         </main>
       </div>
@@ -1561,4 +1591,3 @@ function App() {
 }
 
 export default App;
-

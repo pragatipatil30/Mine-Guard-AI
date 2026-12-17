@@ -26,3 +26,22 @@ Thumbs.db
 # Research dataset and archive
 Stadler_et_al_publication_data/
 Stadler_et_al_publication_data.7z
+
+# Local backups and temporary files
+MineGuard_Backup/
+MineGuard_Colab.zip
+colab_results_temp/
+frontend/src/App.backup.css
+
+# Colab working package (local experiment copy)
+colab_package/
+
+# Separate Windows run outputs (not successful Colab results)
+/backend/ml_experiment/blocked_iforest/method_comparison.csv
+/backend/ml_experiment/blocked_iforest/per_profile_rankings.csv
+/backend/ml_experiment/blocked_iforest/run_summary.json
+/backend/ml_experiment/blocked_iforest/seed_sensitivity.csv
+
+# Duplicate verified report copies; keep experiment notes
+/backend/ml_experiment/verified_colab_iforest/*.csv
+/backend/ml_experiment/verified_colab_iforest/*.json

@@ -8,7 +8,7 @@ MineGuard AI presents selected GPR profiles in a browser dashboard. The current 
 
 GPR sends electromagnetic pulses into the ground and records returning signals. Soil, antenna position, buried objects, and other scene features can all affect the return. This project makes selected research profiles easier to inspect by displaying their amplitudes across distance and two-way travel time.
 
-The current web demo is deliberately narrow: it compares three profiles for the canister-in-sand scenario. It does not implement a trained AI/ML model, five-category classification, or a validated mine detector.
+The hosted dashboard focuses on three canister-in-sand profiles recorded at different antenna heights. Its primary baseline uses statistical signal features to rank unusual traces. V2 also provides separate experimental PCA and Isolation Forest novelty-ranking analyses. These methods are research comparisons, not trained or validated landmine-detection models. The project does not implement five-category classification or a validated mine detector.
 
 ## How this prototype uses GPR data
 
@@ -22,12 +22,12 @@ The API returns the original and processed matrices for display. To keep JSON re
 
 ## Technology stack
 
-- **Python** — backend language and GPR file reader.
-- **Flask** — REST API.
-- **Flask-Cors** — permits the Vite development frontend to call the API from a separate local origin.
-- **NumPy** — matrix processing and RMS calculations.
-- **React** — interactive dashboard UI.
-- **Vite** — frontend development server and production build.
+- **Python** â€” backend language and GPR file reader.
+- **Flask** â€” REST API.
+- **Flask-Cors** â€” permits the Vite development frontend to call the API from a separate local origin.
+- **NumPy** â€” matrix processing and RMS calculations.
+- **React** â€” interactive dashboard UI.
+- **Vite** â€” frontend development server and production build.
 
 The Flask API requirements are listed in [`backend/requirements.txt`](backend/requirements.txt). The frontend dependencies and scripts are in [`frontend/package.json`](frontend/package.json). The API uses the existing GPR reader; it does not require a third-party REFLEXW parser.
 
@@ -62,11 +62,23 @@ dataset/Stadler_et_al_publication_data/Radargram_data/canister_sand/ROHDATA/
 - View original and background-removed, normalized radargrams using the distance and time axes returned by the API.
 - View original and background-removed per-trace RMS curves.
 - Inspect trace count, full stored sample count, profile distance, time window, and processing details.
-- See the **0.92–1.08 m** experimental signal-anomaly region marked as a research observation.
+- See the **0.92â€“1.08 m** experimental signal-anomaly region marked as a research observation.
 - See loading, backend connection, and API error states.
 - Read an explicit research-prototype disclaimer in the interface.
 
 The anomaly region is a selected interval for comparison. Its highlighting does not confirm an object or represent a detection result.
+
+## What's New in V2
+
+MineGuard AI V2 builds on the original GPR research dashboard with improvements to experimental analysis, research transparency, and usability.
+
+- **Three-method comparison:** compares the robust statistical baseline, PCA-based novelty ranking, and Isolation Forest experimental ranking.
+- **Pairwise method comparisons:** includes comparisons between the baseline and PCA, Isolation Forest and baseline, and Isolation Forest and PCA.
+- **Spatially blocked evaluation:** the Isolation Forest experiment uses contiguous held-out trace blocks and a two-trace buffer to reduce leakage from neighbouring traces.
+- **Seed-sensitivity analysis:** evaluates the Isolation Forest experiment across multiple random seeds to examine ranking stability.
+- **Improved dashboard explanations:** adds clearer method descriptions, dataset context, processing details, and responsive comparison panels.
+
+The Isolation Forest results are served from saved experiment reports. They are not evidence of validated landmine detection. All scores and rankings are experimental and must be interpreted within the limitations described below.
 
 ## Dataset and attribution
 
@@ -76,7 +88,7 @@ The Zenodo record lists the data under the [Creative Commons Attribution 4.0 Int
 
 Dataset record:
 
-> Stadler, S., Schennen, S., Igel, J. & Hiller, T. (2023). *Dataset for the Publication with the title: “Realistic Simulation of GPR for Landmine and IED Detection Including Antenna Models, Soil Dispersion and Heterogeneity” by Stadler et al.* Zenodo. [https://doi.org/10.5281/zenodo.8276600](https://doi.org/10.5281/zenodo.8276600)
+> Stadler, S., Schennen, S., Igel, J. & Hiller, T. (2023). *Dataset for the Publication with the title: â€œRealistic Simulation of GPR for Landmine and IED Detection Including Antenna Models, Soil Dispersion and Heterogeneityâ€ by Stadler et al.* Zenodo. [https://doi.org/10.5281/zenodo.8276600](https://doi.org/10.5281/zenodo.8276600)
 
 Associated publication:
 
@@ -159,6 +171,8 @@ npm run lint
 | `GET /api/health` | Returns API service status. |
 | `GET /api/profiles` | Lists the supported 0 cm, 7 cm, and 16 cm canister profiles and their file identifiers. |
 | `GET /api/analyze?profile=0` | Decodes one profile and returns metadata, display axes, original and processed amplitude matrices, per-trace RMS values, and the experimental anomaly-region summary. Use `profile=7` or `profile=16` for the other antenna heights. |
+| `GET /api/anomaly?profile=0&components=2` | Returns experimental signal-feature rankings and PCA-based novelty analysis for a supported profile. |
+| `GET /api/experiment/isolation-forest?profile=<encoded-profile-id>` | Returns saved Isolation Forest experiment results for a supported experimental profile. The full profile identifier must be supplied in the query parameter. |
 
 The analysis response includes full decoded dimensions. Radargram matrix values are time-decimated for visualization, with the corresponding time axis and sample indices returned. RMS values are calculated from all stored samples. Missing or unsupported profiles return an HTTP error response.
 
@@ -166,7 +180,9 @@ The analysis response includes full decoded dimensions. Radargram matrix values 
 
 - This is an experimental research visualization and signal-summary prototype.
 - The highlighted interval is an **experimental signal anomaly**, not a confirmed mine, canister, or other buried-object detection.
-- No AI/ML model or five-category classifier is implemented in this web demo.
+- The primary dashboard baseline is a statistical signal-feature method, not a trained classifier.
+- PCA and Isolation Forest are included as experimental novelty-ranking methods for research comparison; they do not establish mine-detection accuracy or object identity.
+- No five-category classifier or validated mine detector is implemented.
 - The display does not establish an object's identity, exact position, depth, or safety status.
 - It is not an operational demining system and must not be used to make field-safety decisions.
 - Results depend on the selected dataset, its acquisition conditions, the reader assumptions, and the chosen processing steps.

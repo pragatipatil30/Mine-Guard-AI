@@ -57,7 +57,7 @@
 
 .model-status-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 20px;
 }
@@ -643,7 +643,7 @@
 }
 .iforest-comparisons {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .iforest-comparison-card strong {
@@ -678,6 +678,12 @@
   border: 1px solid rgba(138,180,248,.12);
   border-radius: 4px;
   font-size: 8px;
+}
+.iforest-seed-note {
+  margin: 2px 0 0;
+  color: #8296ae;
+  font-size: 10px;
+  line-height: 1.6;
 }
 .iforest-list-heading {
   display: flex;
@@ -748,6 +754,9 @@
   .iforest-header {
     flex-direction: column;
   }
+  .iforest-comparisons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .iforest-meta-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -770,4 +779,28 @@
   .iforest-meta-grid strong {
     font-size: 8px;
   }
+}
+
+.iforest-seed-note {
+  margin: 2px 0 0;
+  color: #8296ae;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.profile-comparison-note {
+  flex-basis: 100%;
+  margin: -8px 0 0;
+  padding-top: 10px;
+  color: #8296ae;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.model-method-note {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: #8296ae;
+  font-size: 10px;
+  line-height: 1.5;
 }
